@@ -1,5 +1,8 @@
 # build output
 dist/
+# generated site-builder scratch
+build_site.py
+lighthouse-*.json
 # generated types
 .astro/
 
