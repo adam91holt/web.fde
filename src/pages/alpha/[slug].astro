@@ -8,9 +8,9 @@ const title = `${report.title} | Forward Deployed NZ`;
 const description = report.summary;
 ---
 <BaseLayout title={title} description={description}>
-  <SeoJsonLd data={{'@context':'https://schema.org','@type':'Article',headline:report.title,description:report.summary,about:report.sector,mainEntityOfPage:`https://adam91holt.github.io/alpha/${report.slug}`}} />
+  <SeoJsonLd data={{'@context':'https://schema.org','@type':'Article',headline:report.title,description:report.summary,about:report.sector,mainEntityOfPage:`https://adam91holt.github.io/web.fde/alpha/${report.slug}`}} />
   <article class="article rich-article">
-    <a class="small" href="/alpha">← Alpha reports</a>
+    <a class="small" href="/web.fde/alpha">← Alpha reports</a>
     <span class="eyebrow">{report.sector}</span>
     <h1>{report.title}</h1>
     <p>{report.summary}</p>

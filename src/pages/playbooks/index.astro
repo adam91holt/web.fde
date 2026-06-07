@@ -10,7 +10,7 @@ const description = 'Practical FDE playbooks for site visits, AI workflow discov
     <h1 class="page-title">Field-tested operating manuals, not vague transformation karaoke.</h1>
     <p class="lede">Use these when an engineer needs to walk into the mess, find the leverage, and ship something that changes the workflow.</p>
     <div class="grid two">
-      {playbooks.map(playbook => <a class="card feature-card" href={`/playbooks/${playbook.slug}`}><span class="mono">{playbook.audience}</span><h3>{playbook.title}</h3><p>{playbook.summary}</p><strong>{playbook.outcome}</strong></a>)}
+      {playbooks.map(playbook => <a class="card feature-card" href={`/web.fde/playbooks/${playbook.slug}`}><span class="mono">{playbook.audience}</span><h3>{playbook.title}</h3><p>{playbook.summary}</p><strong>{playbook.outcome}</strong></a>)}
     </div>
   </section>
 </BaseLayout>

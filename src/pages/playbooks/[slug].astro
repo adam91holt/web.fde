@@ -10,7 +10,7 @@ const description = playbook.summary;
 <BaseLayout title={title} description={description}>
   <SeoJsonLd data={{'@context':'https://schema.org','@type':'HowTo',name:playbook.title,description:playbook.summary,step:playbook.phases.map((phase, index) => ({'@type':'HowToStep',position:index+1,text:phase}))}} />
   <article class="article rich-article">
-    <a class="small" href="/playbooks">← Playbooks</a>
+    <a class="small" href="/web.fde/playbooks">← Playbooks</a>
     <span class="eyebrow">{playbook.audience}</span>
     <h1>{playbook.title}</h1>
     <p>{playbook.summary}</p>

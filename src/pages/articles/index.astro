@@ -5,5 +5,5 @@ const title='Forward deployed engineering articles';
 const description='Guides explaining forward deployed engineers, FDE hiring, product feedback loops, and embedded technical delivery.';
 ---
 <BaseLayout title={title} description={description}>
-  <section class="section container"><span class="eyebrow">Articles</span><h1 class="page-title">Forward deployed engineering, without the theatre.</h1><p class="lede">Short, useful guides for understanding the role, hiring it, and making it productive.</p><div class="index-list">{articles.map(article => <a class="card" href={`/articles/${article.slug}`}><h3>{article.title}</h3><p>{article.summary}</p></a>)}</div></section>
+  <section class="section container"><span class="eyebrow">Articles</span><h1 class="page-title">Forward deployed engineering, without the theatre.</h1><p class="lede">Short, useful guides for understanding the role, hiring it, and making it productive.</p><div class="index-list">{articles.map(article => <a class="card" href={`/web.fde/articles/${article.slug}`}><h3>{article.title}</h3><p>{article.summary}</p></a>)}</div></section>
 </BaseLayout>
