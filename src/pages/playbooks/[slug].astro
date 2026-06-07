@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeoJsonLd from '../../components/SeoJsonLd.astro';
+import { playbooks } from '../../data/playbooks';
+export function getStaticPaths(){ return playbooks.map(playbook => ({ params:{ slug: playbook.slug }, props:{ playbook }})); }
+const { playbook } = Astro.props;
+const title = `${playbook.title} | Forward Deployed NZ`;
+const description = playbook.summary;
+---
+<BaseLayout title={title} description={description}>
+  <SeoJsonLd data={{'@context':'https://schema.org','@type':'HowTo',name:playbook.title,description:playbook.summary,step:playbook.phases.map((phase, index) => ({'@type':'HowToStep',position:index+1,text:phase}))}} />
+  <article class="article rich-article">
+    <a class="small" href="/playbooks">← Playbooks</a>
+    <span class="eyebrow">{playbook.audience}</span>
+    <h1>{playbook.title}</h1>
+    <p>{playbook.summary}</p>
+    <div class="callout"><strong>Outcome:</strong> {playbook.outcome}</div>
+    <h2>Operating sequence</h2>
+    <ol class="steps">{playbook.phases.map(phase => <li>{phase}</li>)}</ol>
+    <h2>Artifacts to leave behind</h2>
+    <ul>{playbook.artefacts.map(artefact => <li>{artefact}</li>)}</ul>
+    <h2>Kev’s blunt rule</h2>
+    <p>If the engagement does not produce a visible workflow change, reusable product learning, or a clear kill decision, it was just expensive tourism with a laptop.</p>
+  </article>
+</BaseLayout>

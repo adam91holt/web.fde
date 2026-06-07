@@ -1,0 +1,47 @@
+---
+import '../styles.css';
+interface Props { title: string; description: string; canonical?: string; }
+const { title, description, canonical = Astro.url.pathname } = Astro.props;
+const site = 'https://adam91holt.github.io';
+const url = new URL(canonical, site).toString();
+---
+<!doctype html>
+<html lang="en-NZ">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content="Forward Deployed NZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav" aria-label="Primary navigation">
+      <div class="container nav-inner">
+        <a class="brand" href="/"><span>fd/</span> Forward Deployed</a>
+        <nav class="nav-links">
+          <a href="/alpha">Alpha</a><a href="/playbooks">Playbooks</a><a href="/articles">Articles</a><a href="/cities">NZ city pages</a><a href="/case-studies">Case studies</a><a href="/about">About</a><a class="btn primary" href="/roi-calculator">ROI framework</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div><strong>Forward Deployed NZ</strong><p>Plain-English field guide to forward deployed engineering, AI-era implementation, and embedded technical delivery.</p></div>
+        <div><strong>Learn</strong><p><a href="/alpha">Alpha reports</a><br/><a href="/playbooks">Playbooks</a><br/><a href="/articles">Articles</a><br/><a href="/case-studies">Case studies</a></p></div>
+        <div><strong>Tools</strong><p><a href="/roi-calculator">ROI framework</a><br/><a href="/glossary">Glossary</a></p></div>
+        <div><strong>New Zealand</strong><p><a href="/cities">Every city page</a><br/><a href="/cities/auckland">Auckland</a></p></div>
+        <div><strong>Search</strong><p><a href="/sitemap-index.xml">Sitemap</a><br/><a href="/robots.txt">Robots</a></p></div>
+      </div>
+    </footer>
+  </body>
+</html>

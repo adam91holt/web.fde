@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeoJsonLd from '../../components/SeoJsonLd.astro';
+import { caseStudies } from '../../data/caseStudies';
+export function getStaticPaths(){ return caseStudies.map(item => ({ params:{ slug: item.slug }, props:{ item }})); }
+const { item } = Astro.props;
+const title = `${item.title} | Forward Deployed NZ`;
+const description = item.summary;
+---
+<BaseLayout title={title} description={description}>
+  <SeoJsonLd data={{'@context':'https://schema.org','@type':'Article',headline:item.title,description:item.summary,about:'Forward deployed engineering',mainEntityOfPage:`https://adam91holt.github.io/case-studies/${item.slug}`}} />
+  <article class="article"><a class="small" href="/case-studies">← Case studies</a><span class="eyebrow">{item.location}</span><h1>{item.title}</h1><p>{item.summary}</p><h2>The FDE pattern</h2><p>{item.lesson}</p><p>The common thread is proximity: engineers learn from deployment reality, not just stakeholder interpretation. That creates faster delivery and better product judgment.</p><h2>What New Zealand teams can copy</h2><ul><li>Put engineers next to the workflow before locking scope.</li><li>Measure whether the deployed change actually reduces operational drag.</li><li>Promote repeating field fixes into reusable product capability.</li></ul></article>
+</BaseLayout>

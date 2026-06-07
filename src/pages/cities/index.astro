@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cities } from '../../data/cities';
+const title='Forward deployed engineer landing pages for every New Zealand city';
+const description='Browse forward deployed engineering landing pages for New Zealand cities and major centres.';
+---
+<BaseLayout title={title} description={description}>
+  <section class="section container"><span class="eyebrow">New Zealand</span><h1 class="page-title">Forward deployed engineering across every New Zealand city and major centre.</h1><p class="lede">Each page explains where an embedded technical operator can create leverage locally: operations, integrations, AI workflows, internal tools, and product feedback loops.</p><div class="city-cloud">{cities.map(city => <a href={`/cities/${city.slug}`}>{city.name}<br/><span class="small">{city.region}</span></a>)}</div></section>
+</BaseLayout>

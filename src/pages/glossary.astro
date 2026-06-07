@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = 'Forward deployed engineering glossary';
+const description = 'Plain-English glossary for FDE, embedded engineering, implementation, product feedback loops, AI workflow discovery, and operational leverage.';
+const terms = [
+  ['Forward deployed engineer', 'A technical operator embedded close to users or customers who discovers, builds, deploys, and feeds product learning back into the company.'],
+  ['Field evidence', 'Screenshots, timings, workflow traces, interviews, data samples, exception logs, and user observations that ground product decisions.'],
+  ['Wedge', 'The smallest useful shipped change that proves or disproves a path inside the live workflow.'],
+  ['Productised fix', 'A field solution promoted into reusable product, platform, documentation, automation, or onboarding capability.'],
+  ['Implementation drag', 'The hidden cost of integrations, training, data quality, support escalations, and customer-specific work that delays value.'],
+  ['Human-in-the-loop', 'A workflow where software or AI recommends, drafts, checks, or routes work while humans retain judgement and accountability.'],
+  ['Operational proximity', 'The discipline of observing the actual work instead of relying only on requirements, dashboards, or stakeholder summaries.'],
+  ['Exception queue', 'The pile of non-standard cases where software, data, policy, or process breaks down and humans must intervene.']
+];
+---
+<BaseLayout title={title} description={description}>
+  <section class="section container">
+    <span class="eyebrow">Glossary</span>
+    <h1 class="page-title">Useful words for people allergic to SaaS fog machines.</h1>
+    <div class="index-list glossary-list">{terms.map(([term, definition]) => <article class="card"><h3>{term}</h3><p>{definition}</p></article>)}</div>
+  </section>
+</BaseLayout>

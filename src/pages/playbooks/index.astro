@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { playbooks } from '../../data/playbooks';
+const title = 'Forward deployed engineering playbooks';
+const description = 'Practical FDE playbooks for site visits, AI workflow discovery, implementation rescue, product feedback loops, boards, and public-sector delivery.';
+---
+<BaseLayout title={title} description={description}>
+  <section class="section container">
+    <span class="eyebrow">Playbooks</span>
+    <h1 class="page-title">Field-tested operating manuals, not vague transformation karaoke.</h1>
+    <p class="lede">Use these when an engineer needs to walk into the mess, find the leverage, and ship something that changes the workflow.</p>
+    <div class="grid two">
+      {playbooks.map(playbook => <a class="card feature-card" href={`/playbooks/${playbook.slug}`}><span class="mono">{playbook.audience}</span><h3>{playbook.title}</h3><p>{playbook.summary}</p><strong>{playbook.outcome}</strong></a>)}
+    </div>
+  </section>
+</BaseLayout>

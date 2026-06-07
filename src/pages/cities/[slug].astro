@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeoJsonLd from '../../components/SeoJsonLd.astro';
+import { cities } from '../../data/cities';
+export function getStaticPaths(){ return cities.map(city => ({ params:{ slug: city.slug }, props:{ city }})); }
+const { city } = Astro.props;
+const title = `Forward deployed engineer in ${city.name} | Forward Deployed NZ`;
+const description = `What a forward deployed engineer can do for ${city.name} organisations: embedded discovery, workflow automation, integration, AI tools, and product delivery.`;
+---
+<BaseLayout title={title} description={description}>
+  <SeoJsonLd data={{'@context':'https://schema.org','@type':'LocalBusiness',name:`Forward deployed engineering in ${city.name}`,areaServed:{'@type':'City',name:city.name},url:`https://adam91holt.github.io/cities/${city.slug}`,description}} />
+  <article class="article"><a class="small" href="/cities">← NZ city pages</a><span class="eyebrow">{city.region}</span><h1>Forward deployed engineer in {city.name}</h1><p>{city.description}</p><h2>Where an FDE helps in {city.name}</h2><ul><li><strong>Workflow discovery:</strong> shadow frontline teams and map how work really moves.</li><li><strong>Integration:</strong> connect CRMs, ERPs, spreadsheets, data stores, customer portals, AI tools, and internal systems.</li><li><strong>Automation:</strong> remove repeated manual steps without turning the company into a brittle Rube Goldberg machine.</li><li><strong>Product feedback:</strong> convert local operational pain into reusable software patterns.</li></ul><h2>Best-fit organisations</h2><p>Forward deployed engineering is strongest for {city.name} teams with complex operations, high-value customers, implementation drag, messy data, or a gap between product decisions and frontline reality.</p><p class="quote">“The FDE’s job is to make software learn from the place where work actually happens.”</p><p><a href="/articles/what-is-a-forward-deployed-engineer">Read the role guide</a> or compare <a href="/articles/fde-vs-solutions-engineer">FDEs vs solutions engineers</a>.</p></article>
+</BaseLayout>

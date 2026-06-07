@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { caseStudies } from '../../data/caseStudies';
+const title='Forward deployed engineer case studies from around the world';
+const description='Global case studies showing embedded engineering, customer proximity, and operational software delivery in practice.';
+---
+<BaseLayout title={title} description={description}>
+  <section class="section container"><span class="eyebrow">Case studies</span><h1 class="page-title">The pattern is global: useful software gets close to the work.</h1><p class="lede">These are not puff pieces. They are practical patterns worth copying: embed, observe, ship, generalise.</p><div class="grid two">{caseStudies.map(item => <a class="card" href={`/case-studies/${item.slug}`}><span class="mono">{item.location}</span><h3>{item.title}</h3><p>{item.summary}</p></a>)}</div></section>
+</BaseLayout>

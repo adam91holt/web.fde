@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { alphaReports } from '../../data/alphaReports';
+const title = 'FDE alpha reports for New Zealand operators';
+const description = 'High-signal alpha reports on where forward deployed engineering and AI can create operational leverage in New Zealand sectors.';
+---
+<BaseLayout title={title} description={description}>
+  <section class="section container alpha-hero">
+    <span class="eyebrow">Alpha</span>
+    <h1 class="page-title">Where the FDE leverage is hiding.</h1>
+    <p class="lede">Sector memos for operators who want useful AI and software alpha before the market turns it into a conference slogan.</p>
+    <div class="grid two">
+      {alphaReports.map(report => <a class="card feature-card alpha-card" href={`/alpha/${report.slug}`}><span class="mono">{report.sector}</span><h3>{report.title}</h3><p>{report.summary}</p><strong>{report.thesis}</strong></a>)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const title = 'FDE ROI calculator framework';
+const description = 'A simple framework for estimating the return on forward deployed engineering: time-to-value, implementation drag, churn risk, productised fixes, and operational throughput.';
+---
+<BaseLayout title={title} description={description}>
+  <section class="section container">
+    <span class="eyebrow">ROI framework</span>
+    <h1 class="page-title">The spreadsheet version of “should we hire an FDE?”</h1>
+    <p class="lede">Forward deployed engineering pays back when it shortens the path from operational pain to reusable product leverage. Use this as a board-safe model before hiring or funding the lane.</p>
+    <div class="roi-grid">
+      <article class="card"><span class="mono">01</span><h3>Implementation drag avoided</h3><p>Estimate hours saved across onboarding, integrations, data cleanup, customer training, and support escalations.</p><strong>Metric: days to first value</strong></article>
+      <article class="card"><span class="mono">02</span><h3>Revenue protected</h3><p>Quantify churn, delayed expansion, stalled go-lives, and enterprise deals blocked by workflow gaps.</p><strong>Metric: ARR at risk unblocked</strong></article>
+      <article class="card"><span class="mono">03</span><h3>Product learning compounded</h3><p>Track field fixes promoted into platform features, integration primitives, templates, and reusable AI workflows.</p><strong>Metric: productised field fixes</strong></article>
+      <article class="card"><span class="mono">04</span><h3>Operational throughput improved</h3><p>Measure queue ageing, rework, exception handling time, manual touch count, and SLA breaches before and after.</p><strong>Metric: cost per resolved workflow</strong></article>
+    </div>
+    <div class="callout wide"><strong>Simple test:</strong> if one FDE can remove more recurring implementation/support/product-discovery cost than their loaded cost, and the learning becomes reusable, the lane is not services drag. It is product R&D with customers attached.</div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeoJsonLd from '../../components/SeoJsonLd.astro';
+import { alphaReports } from '../../data/alphaReports';
+export function getStaticPaths(){ return alphaReports.map(report => ({ params:{ slug: report.slug }, props:{ report }})); }
+const { report } = Astro.props;
+const title = `${report.title} | Forward Deployed NZ`;
+const description = report.summary;
+---
+<BaseLayout title={title} description={description}>
+  <SeoJsonLd data={{'@context':'https://schema.org','@type':'Article',headline:report.title,description:report.summary,about:report.sector,mainEntityOfPage:`https://adam91holt.github.io/alpha/${report.slug}`}} />
+  <article class="article rich-article">
+    <a class="small" href="/alpha">← Alpha reports</a>
+    <span class="eyebrow">{report.sector}</span>
+    <h1>{report.title}</h1>
+    <p>{report.summary}</p>
+    <div class="callout"><strong>Thesis:</strong> {report.thesis}</div>
+    <h2>Signals to look for</h2>
+    <ul>{report.signals.map(signal => <li>{signal}</li>)}</ul>
+    <h2>Forward-deployed moves</h2>
+    <ol class="steps">{report.moves.map(move => <li>{move}</li>)}</ol>
+    <h2>Risks and traps</h2>
+    <ul>{report.risks.map(risk => <li>{risk}</li>)}</ul>
+  </article>
+</BaseLayout>
